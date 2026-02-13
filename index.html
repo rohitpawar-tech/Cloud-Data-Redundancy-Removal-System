@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Data Redundancy Removal System</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header class="header">
+    <h1>Cloud Data Redundancy Removal System</h1>
+    <p>Ensuring Unique & Secure Data Storage</p>
+</header>
+
+<div class="container">
+
+    <div class="info-box">
+        <h3>About This System</h3>
+        <p>
+            This system prevents duplicate email entries and ensures
+            data integrity using backend validation and database constraints.
+        </p>
+    </div>
+
+    <h2>User Registration</h2>
+
+    <form action="/submit" method="POST">
+
+        <!-- Project ID (readonly feature) -->
+        <label>Project ID</label>
+        <input type="text" value="DRRS-2026-01" readonly>
+
+        <!-- Name with validation -->
+        <label>Full Name *</label>
+        <input type="text" 
+               name="name" 
+               placeholder="Enter Full Name"
+               minlength="3"
+               maxlength="50"
+               required>
+
+        <!-- Email validation -->
+        <label>Email Address *</label>
+        <input type="email" 
+               name="email" 
+               placeholder="Enter Unique Email"
+               required>
+
+        <!-- Phone (frontend only feature) -->
+        <label>Phone Number</label>
+        <input type="tel"
+               placeholder="10 Digit Mobile Number"
+               pattern="[0-9]{10}"
+               title="Enter 10 digit number">
+
+        <!-- Registration Date -->
+        <label>Registration Date</label>
+        <input type="date">
+
+        <!-- User Role Dropdown -->
+        <label>User Role</label>
+        <select>
+            <option value="">Select Role</option>
+            <option>User</option>
+            <option>Admin</option>
+            <option>Manager</option>
+        </select>
+
+        <!-- Terms checkbox -->
+        <label class="checkbox">
+            <input type="checkbox" required>
+            I confirm that the above information is unique and correct.
+        </label>
+
+        <!-- Buttons -->
+        <button type="submit">Submit Data</button>
+        <button type="reset" class="reset-btn">Reset</button>
+
+    </form>
+
+    <div class="note">
+        ⚠ Duplicate email entries will be automatically rejected.
+    </div>
+
+</div>
+
+<footer class="footer">
+    <p>Cloud Computing Internship Project | Version 1.0</p>
+</footer>
+
+</body>
+</html>
